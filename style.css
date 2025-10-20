@@ -1,0 +1,463 @@
+.top-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: inherit; /* نفس لون الخلفية */
+  z-index: 9999; /* يخليه فوق كل حاجة */
+  padding: 10px 0;
+  display: flex;
+  justify-content: center; /* يخلي اللوجو في النص */
+  align-items: center;
+}
+
+.logo-img {
+  max-height: 80px; /* يتحكم في حجم اللوجو */
+  width: auto;
+  display: block;
+}
+
+.hero-section {
+  position: relative;
+  z-index: 1; /* أقل من الشريط */
+  margin-top: 110px; /* علشان الهيدر يبدأ بعد الشريط */
+}
+
+/* 1. متغيرات الألوان (الأزرق الداكن والذهبي) */
+/* ========================================================= */
+:root {
+    --bg-primary: #102A43;      /* الخلفية الأساسية: الأزرق البحري الداكن */
+    --bg-secondary: #243C5A;    /* الخلفية الثانوية للعناصر */
+    --text-color: #FFFFFF;      
+    --accent-gold: #C8A35C;     
+    --link-color: #89CFF0;      
+}
+
+/* ========================================================= */
+/* 2. التنسيق الأساسي والخطوط */
+/* ========================================================= */
+body {
+    background-color: var(--bg-primary) !important; 
+    color: var(--text-color);
+    direction: rtl; 
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+h1, h2, h3 {
+    color: var(--text-color);
+    font-weight: bold;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-gold); 
+    color: var(--bg-primary); 
+    padding: 15px 35px; 
+    border-radius: 8px; 
+    font-size: 1.1em;
+    font-weight: 700; 
+    transition: all 0.3s ease;
+    border: none; 
+    cursor: pointer; 
+}
+.cta-button:hover {
+    background-color: #FFD700; 
+    box-shadow: 0 5px 15px rgba(200, 163, 92, 0.4); 
+    transform: translateY(-2px);
+}
+
+/* ========================================================= */
+/* 3. الافتتاحية والتعريف (HERO SECTION) */
+/* ========================================================= */
+.hero-section {
+    background-color: var(--bg-primary); 
+    padding: 80px 0 0; 
+    position: relative; 
+    overflow: hidden; 
+}
+.hero-layout {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 30px; 
+    position: relative; 
+    z-index: 5;
+    margin-bottom: 20px;
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* الصورة الشخصية الصغيرة (على اليسار) */
+.lawyer-portrait-wrapper {
+    float: left; 
+    width: 200px; 
+    height: 250px;
+    margin-left: 30px; 
+    margin-top: 10px;
+    flex-shrink: 0; 
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid var(--accent-gold); 
+    overflow: hidden;
+    z-index: 10;
+}
+.lawyer-portrait-inline {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block; 
+}
+
+/* تنسيق منطقة النص (العنوان والـ CTA) */
+.hero-content {
+    flex-grow: 1; 
+    margin-left: 260px; /* لترك مسافة لصورة الـ Float */
+    overflow: hidden; 
+}
+
+
+/* ========================================================= */
+/* 4. شريط الإنجازات والأرقام (TRUST BAR) */
+/* ========================================================= */
+.achievements-bar {
+    background-color: var(--bg-secondary);
+    padding: 30px 0;
+    display: flex;
+    justify-content: space-around; 
+    flex-wrap: wrap;
+    text-align: center;
+}
+.achievement-item {
+    padding: 10px 15px;
+    min-width: 150px; 
+}
+.achievement-item .number {
+    font-size: 2.5em; 
+    color: var(--accent-gold); 
+    display: block;
+    margin-bottom: 5px;
+}
+.achievement-item p {
+    font-size: 0.9em;
+    color: var(--text-color);
+    margin: 0;
+}
+.achievement-item:not(:first-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.1); 
+    padding-right: 30px; 
+}
+.achievement-item:not(:last-child) {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: 30px; 
+}
+@media (max-width: 600px) {
+    .achievement-item:not(:first-child),
+    .achievement-item:not(:last-child) {
+        border-right: none;
+        border-left: none;
+    }
+    .hero-layout {
+        flex-direction: column; 
+        align-items: center;
+        text-align: center;
+    }
+    .lawyer-portrait-wrapper {
+        float: none; 
+        margin: 0 auto 20px auto; 
+    }
+    .hero-content {
+        max-width: 100%;
+        margin-left: 0; 
+        padding-left: 0;
+    }
+}
+
+
+/* ========================================================= */
+/* 5. التخصصات والخدمات (SERVICES SECTION) */
+/* ========================================================= */
+.services-section {
+    padding: 60px 20px;
+    background-color: var(--bg-primary); 
+    text-align: center; 
+}
+.services-section h2 {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--text-color);
+}
+.services-grid {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: nowrap; /* يخليهم دايمًا أفقي */
+    overflow-x: auto; /* لو الشاشة صغيرة جدًا، المستخدم يقدر يسحب يمين */
+    scroll-behavior: smooth; /* يخلي السحب ناعم */
+}
+
+.service-card {
+    background-color: var(--bg-secondary); 
+    padding: 30px;
+    border-radius: 10px;
+    text-align: right;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.service-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(200, 163, 92, 0.2); 
+}
+.service-icon {
+    width: 60px;
+    height: auto;
+    margin-bottom: 20px;
+}
+.service-card h3 {
+    color: var(--text-color);
+    margin-top: 0;
+    font-size: 1.3em;
+}
+.service-card p {
+    color: #E0E0E0; 
+}
+.details-button {
+  display: inline-block;
+  background-color: #d4af37; /* ذهبي غامق */
+  color: #000; /* لون الخط */
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid #d4af37;
+}
+
+.details-button:hover {
+  background-color: transparent;
+  color: #d4af37;
+  box-shadow: 0 0 10px #d4af37; /* توهج ذهبي */
+}
+
+
+/* ========================================================= */
+/* 6. آراء الموكلين (TESTIMONIALS) */
+/* ========================================================= */
+.testimonials-section {
+    padding: 60px 20px;
+    background-color: var(--bg-primary);
+    text-align: center;
+}
+.testimonials-section h2 {
+    color: var(--text-color);
+    margin-bottom: 40px;
+}
+.testimonial-carousel {
+    position: relative; 
+    max-width: 800px; 
+    margin: 0 auto;
+    overflow: hidden; 
+    min-height: 250px; 
+}
+.testimonial-quote {
+    background-color: var(--bg-secondary); 
+    padding: 30px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: right;
+    border-right: 5px solid var(--accent-gold); 
+    position: absolute; 
+    opacity: 0; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: opacity 1s ease-in-out; 
+}
+.testimonial-quote p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+.testimonial-quote cite {
+    display: block;
+    font-style: normal;
+    font-weight: bold;
+    color: var(--accent-gold); 
+}
+.client-case {
+    font-weight: normal;
+    font-size: 0.9em;
+    color: #A0A0A0;
+    display: block;
+    margin-top: 5px;
+}
+
+/* ========================================================= */
+/* 7. قسم نموذج الاتصال النهائي (CONTACT SECTION) */
+/* ========================================================= */
+.contact-section {
+    padding: 80px 20px;
+    background-color: var(--bg-primary);
+    text-align: center;
+}
+.contact-section h2 {
+    font-size: 2em;
+    color: var(--text-color); 
+    margin-bottom: 40px;
+}
+.contact-form {
+    max-width: 600px; 
+    margin: 0 auto;
+    padding: 40px;
+    background-color: var(--bg-secondary); 
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5); 
+}
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 5px;
+    background-color: var(--bg-primary); 
+    color: var(--text-color);
+    font-size: 1em;
+    outline: none; 
+}
+.contact-form .cta-button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* ========================================================= */
+/* 8. التذييل (FOOTER) - تم تعديل التوزيع والمحاذاة */
+/* ========================================================= */
+.main-footer {
+    background-color: var(--bg-secondary);
+    color: var(--text-color);
+    padding: 40px 0; 
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: flex-start; 
+    gap: 100px; 
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; 
+    padding: 0 20px; 
+}
+
+.footer-column {
+    width: 250px; 
+    margin-bottom: 20px;
+    text-align: right; 
+}
+
+.footer-column h4 {
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    text-align: right; 
+}
+
+/* تنسيق الروابط لضمان محاذاتها وإظهارها ككتلة */
+.main-footer a {
+    color: var(--text-color);
+    text-decoration: none;
+    
+    /* *** التعديل الحاسم: لجعلها تبدو كمربع/زر أفقي *** */
+    display: inline-block; 
+    background-color: var(--bg-secondary); /* خلفية داكنة */
+    padding: 8px 12px;
+    border: 1px solid var(--accent-gold); 
+    border-radius: 5px;
+    margin-bottom: 10px;
+    margin-top: 5px; 
+    margin-right: 10px; /* مسافة بين الأزرار */
+    /* ************************************************* */
+    
+    text-align: right; 
+}
+
+.main-footer a:hover {
+    color: var(--accent-gold);
+}
+
+/* تنسيق الأيقونات الاجتماعية لعرضها أفقياً */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start; /* لشد الأيقونات لليسار في RTL */
+}
+.social-icons a {
+    font-size: 1.5em;
+    margin: 0; 
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+.social-icons a:hover {
+    color: var(--accent-gold);
+} /* ========================================= */
+/* تعديل تنسيق الهيرو لتطابق الصورة المرسلة */
+/* ========================================= */
+
+.hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    gap: 40px;
+    padding: 60px 0;
+}
+
+
+/* النص في المنتصف */
+.hero-content {
+    max-width: 600px;
+    color: var(--text-color);
+}
+.hero-content h1 {
+    margin-bottom: 15px;
+    color: var(--accent-gold);
+}
+.hero-content p {
+    line-height: 1.8;
+    font-size: 1.2em;
+    margin-bottom: 25px;
+}
+
+/* الصورة على اليمين */
+.lawyer-image-right {
+    position: absolute;
+    right: 12%;
+    top: 50%;
+    transform: translateY(-30%);
+}
+.lawyer-photo {
+    width: 230px;
+    height: auto;
+    border-radius: 10px;
+    border: 3px solid var(--accent-gold);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
